@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор 2FA кодов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <!-- Уведомления -->
+        <div class="notification" id="notification">
+            <i class="fas fa-info-circle"></i>
+            <span id="notificationText">Уведомление</span>
+        </div>
+
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>2FA Generator</h1>
+            </div>
+            <p class="tagline">Безопасная генерация одноразовых паролей</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Состояние при первом запуске -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h2>Введите 2FA токен</h2>
+                <p class="empty-description">
+                    Вставьте ваш секретный ключ в формате Base32 или используйте ссылку с параметром
+                </p>
+                
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="tokenInput" 
+                        placeholder="Например: JBSWY3DPEHPK3PXP"
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <button class="btn btn-primary" id="generateBtn">
+                        <i class="fas fa-bolt"></i> Сгенерировать код
+                    </button>
+                </div>
+                
+                <div class="example-url">
+                    <p><i class="fas fa-link"></i> Пример URL:</p>
+                    <code id="exampleUrl"></code>
+                </div>
+            </div>
+
+            <!-- Отображение сгенерированного кода -->
+            <div class="code-display" id="codeDisplay">
+                <div class="code-content" id="codeContent" style="display: none;">
+                    <div class="code-header">
+                        <h3><i class="fas fa-qrcode"></i> Ваш 2FA код</h3>
+                        <span class="token-preview" id="tokenPreview"></span>
+                    </div>
+                    
+                    <div class="code-main">
+                        <div class="code-value" id="codeValue">000000</div>
+                        <div class="code-actions">
+                            <button class="btn btn-icon" id="copyBtn" title="Копировать код">
+                                <i class="far fa-copy"></i>
+                            </button>
+                            <button class="btn btn-icon" id="newCodeBtn" title="Новый токен">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="timer-container">
+                        <div class="timer-info">
+                            <span class="time-counter" id="timeCounter">30</span>
+                            <span class="time-label">секунд до обновления</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="share-section">
+                        <h4><i class="fas fa-share-alt"></i> Поделиться доступом</h4>
+                        <div class="share-input">
+                            <input 
+                                type="text" 
+                                id="shareUrl" 
+                                readonly
+                                placeholder="Ссылка для доступа появится здесь"
+                                spellcheck="false"
+                            >
+                            <button class="btn btn-secondary" id="copyUrlBtn">
+                                <i class="far fa-copy"></i> Копировать
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-info">
+                <p><i class="fas fa-lock"></i> Все вычисления происходят локально в вашем браузере</p>
+                <div class="footer-links">
+                    <a href="https://funpay.com/users/11165573/" id="Link">
+                        <i class="fas fa-user-shield"></i> Продавец PixelGlimmer FunPay
+                    </a>
+                    <a href="https://github.com/2faChexksFP/2faChexksFP.github.io" id="Link">
+                        <i class="fab fa-github"></i> Исходный код
+                    </a>
+                </div>
+            </div>
+            <p class="copyright">© 2026 2FA Generator | TOTP (RFC 6238) | MIT License </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
